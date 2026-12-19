@@ -1,0 +1,61 @@
+/* Ported from template-b-v15.html: main column, wrap, section rhythm, hero height. Other areas follow in later phases. */
+
+.main { margin-left: var(--rail); }
+
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
+
+@media (max-width: 1023px) {
+  .main { margin-left: 0; }
+}
+
+.section { padding: var(--band) 0 0; }
+
+.section:last-of-type { padding-bottom: 48px; }
+
+.shead { display: grid; gap: 14px; margin-bottom: 48px; }
+
+.shead .meta { font: 400 13px/1.43 var(--mono); color: var(--ink-2); }
+
+.hero--v2 { min-height: 100svh; display: grid; align-items: center; padding: 88px 0 64px; }
+
+@media (max-width: 1023px) {
+  .hero--v2 { padding-top: 104px; }
+}
+
+.section { padding-top: clamp(88px, 10vw, 144px); }
+
+.main::before { display: none; }
+
+.main { position: relative; }
+
+@supports (animation-timeline: view()) {
+  .section > .wrap { animation: leave linear both; animation-timeline: view(); animation-range: exit calc(100% - 38vh) exit 100%; }
+  @keyframes leave { to { opacity: .18; transform: translateY(-2.5vh) scale(.985); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section > .wrap { animation: none !important; }
+}
+
+.hero--v2 { min-height: 100svh; height: 100svh; padding: clamp(40px, 7svh, 88px) 0 clamp(28px, 4svh, 48px); display: grid; align-items: center; }
+
+@media (max-width: 1023px) {
+  .hero--v2 { height: auto; }
+}
+
+#stack.section { padding-top: 56px; }
+
+.main { position: relative; }
+
+.main::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(calc(100% - 2 * var(--pad) + 2px), calc(var(--wrap) + 2px)); pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 4px) left / 1px 100% no-repeat, repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 4px) right / 1px 100% no-repeat; }
+
+.main > * { position: relative; z-index: 1; }
+
+.shead--l { grid-template-columns: 1fr auto; align-items: end; gap: 8px 24px; margin-bottom: 56px; }
+
+.shead--l .meta { text-align: right; }
+
+.section .frame { padding-top: 48px; }
+
+@media (max-width: 640px) { .shead--l { grid-template-columns: 1fr; } .shead--l .meta { text-align: left; } }

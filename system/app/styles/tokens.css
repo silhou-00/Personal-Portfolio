@@ -1,0 +1,116 @@
+/* Ported from design/ascii-v1/template-b-v15.html (cascade order kept: later blocks override earlier ones).
+   Themes: ink (default, :root) and paper ([data-theme="paper"]). v15 called them dark and light. */
+
+:root {
+  --ground: #07080B;   /* mdxcn body ground, measured lab(2.21 -0.11 -1.02) */
+  --raise: #111214;    /* mdxcn secondary fill */
+  --ink: #DCDEE2;      /* mdxcn primary text, lab(88.38) */
+  --ink-2: #9B9FA5;    /* mdxcn muted text, lab(65.17) */
+  --ink-3: #54585F;    /* mdxcn faint text + dotted frames, lab(37.32): non-text only */
+  --line: #292929;     /* mdxcn 1px solid border, lab(16.48) */
+  --grid: #1B1B1B;     /* mdxcn page guides, lab(9.52) */
+  --accent: #02C5FF;   /* mdxcn accent, lab(73.70 -27.03 -40.49) */
+  --btn: #D1D1D1;      /* mdxcn primary button fill, lab(83.76) */
+  --btn-ink: #07080B;
+
+  --sans: var(--font-geist-sans), 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --rail: 220px;   /* rev 4: user asked for the 220px rail back */
+  --wrap: 1152px;      /* mdxcn content max-width */
+  --pad: clamp(20px, 4vw, 64px);
+  --band: clamp(96px, 11vw, 160px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);          /* taste-skill --ease, UI steps */
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);   /* taste-skill --m-ease-enter, entrances */
+  --t-in: 150ms; --t-out: 120ms; --t-press: 90ms; --t-panel: 240ms;
+}
+
+:root, :root[data-theme="ink"] {
+  color-scheme: dark;
+  --ground: #07080B; --raise: #111214; --ink: #DCDEE2; --ink-2: #9B9FA5; --ink-3: #54585F;
+  --line: #292929; --accent: #02C5FF; --btn: #D1D1D1; --btn-ink: #07080B; --btn-hover: #E6E7E9; --sec-hover: #16171A;
+  --heat-0: #2A2D33; --heat-1: #3F5560; --heat-2: #2D7FA0; --heat-3: #12A6D6; --heat-4: #02C5FF;
+  --scene-far: #24272D; --scene-near: #3A3F47; --scene-lit: #02C5FF; --scene-water: #2A4350; --scene-star: #6B7079;
+  --miku: #39C5BB; --teto: #E8576E; --maomao: #86B86B;
+  --topbar: rgba(7, 8, 11, .72); --scrim: rgba(0, 0, 0, .55);
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --ground: #FAFBFC; --raise: #F0F2F4; --ink: #16181D; --ink-2: #575B60; --ink-3: #A9ADB3;
+  --line: #E2E4E8; --accent: #0268CC; --btn: #16181D; --btn-ink: #FAFBFC; --btn-hover: #2A2D33; --sec-hover: #E6E8EB;
+  --heat-0: #E4E6E9; --heat-1: #BBD3EE; --heat-2: #7FB1E6; --heat-3: #3C8DDD; --heat-4: #0268CC;
+  --scene-far: #D5D9DF; --scene-near: #9EA4AD; --scene-lit: #0268CC; --scene-water: #B5C8DB; --scene-star: #B9BEC6;
+  --miku: #13807A; --teto: #B8304A; --maomao: #4C7D37;
+  --topbar: rgba(250, 251, 252, .78); --scrim: rgba(22, 24, 29, .35); --grid: #EDEFF2;
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --ground: #F3EEE4; --raise: #EAE3D6; --ink: #1D1A15; --ink-2: #5A5349; --ink-3: #A79F90;
+  --line: #D9D0C0; --grid: #E7E0D3; --accent: #1F43A0; --btn: #1D1A15; --btn-ink: #F3EEE4; --btn-hover: #35302A; --sec-hover: #E2DACB;
+  --heat-0: #E2DBCD; --heat-1: #C4CADB; --heat-2: #8C9DCB; --heat-3: #5167B4; --heat-4: #1F43A0;
+  --miku: #0F6E68; --teto: #A3283F; --maomao: #426B2E;
+  --topbar: rgba(243, 238, 228, .82); --scrim: rgba(29, 26, 21, .38); --plate: #FFFFFF;
+}
+
+:root, :root[data-theme="ink"] { --plate: #F4F4F2; }
+
+:root, :root[data-theme="ink"] {
+  color-scheme: dark;
+  --ground: #1E2729;   /* M  sidebar, main and changelog grounds, all three areas sampled flat */
+  --raise: #263133;    /* M  selected nav item fill ("Porch") */
+  --ink: #EFF5F4;      /* M  page title peak ("Where the studio starts its day.") */
+  --ink-2: #BDC6C9;    /* M  nav text peak */
+  --ink-3: #818A8C;    /* M  muted nav / changelog text; 4.3:1, meta and decoration only */
+  --line: #2D3639;     /* M  hairline under the CTAs */
+  --grid: #262F31;     /* M  sidebar / main boundary */
+  --accent: #909B92;   /* D  SANROK page surround sage #627265 (M), lifted toward white until 4.6:1 on --raise */
+  --btn: #E5E2DD;      /* M  primary button fill ("Open Porch") */
+  --btn-ink: #1E2729;  /* D  button text = ground */
+  --btn-hover: #F2F0EC; --sec-hover: #263133;
+  --heat-0: #263133; --heat-1: #414C4B; --heat-2: #5B6663; --heat-3: #76817A; --heat-4: #909B92; /* D  raise to accent, 4 even steps */
+  --miku: #39C5BB; --teto: #EC7285; --maomao: #86B86B; /* C  character tints; teto lifted to 4.6:1 on raise */
+  --err: #EB7478;      /* D  #E5484D lifted to 4.6:1 on raise */
+  --topbar: rgba(30, 39, 41, .82); --scrim: rgba(10, 14, 15, .62); --plate: #EEEAE4;
+  --r: 10px;           /* surfaces: cards, tiles, panels, modals (SANROK window and panels use small soft radii) */
+  --r-s: 6px;          /* controls inside surfaces: buttons, inputs, tabs (outer radius minus the inset) */
+}
+
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --ground: #EEEAE4;   /* M  the paper tone inside SANROK's stipple image */
+  --raise: #E4E0DB;    /* D  ink at 5% over paper */
+  --ink: #1E2729;      /* D  the ink ground, used as type */
+  --ink-2: #545A5A;    /* D  ink at 74% over paper */
+  --ink-3: #979895;    /* D  ink at 42% over paper; decoration only */
+  --line: #D1CFCA;     /* D  ink at 14% */
+  --grid: #DFDCD7;     /* D  ink at 7% */
+  --accent: #57655A;   /* D  surround sage #627265 (M) darkened until 4.6:1 on --raise */
+  --btn: #1E2729; --btn-ink: #EEEAE4; --btn-hover: #2C3739; --sec-hover: #E4E0DB;
+  --heat-0: #DDDAD5; --heat-1: #BDBFB8; --heat-2: #9DA39B; --heat-3: #7D887D; --heat-4: #57655A;
+  --miku: #0F6E68; --teto: #A3283F; --maomao: #426B2E;
+  --err: #B32428;
+  --topbar: rgba(238, 234, 228, .84); --scrim: rgba(30, 39, 41, .4); --plate: #FFFFFF;
+}
+
+:root, :root[data-theme="ink"] { --heat-0: #2B3A37; --heat-1: #2F5E48; --heat-2: #3E8C5E; --heat-3: #5BC07D; --heat-4: #9BF0B0; }
+
+:root[data-theme="paper"] { --heat-0: #DCE3DA; --heat-1: #A9CFAE; --heat-2: #6BAF7E; --heat-3: #2F8350; --heat-4: #145A32; }
+
+:root, :root[data-theme="ink"] { --live: #5BC07D; --gr: 14px; }
+
+:root[data-theme="paper"] { --live: #23703F; }
+
+@media (max-width: 640px) {
+  :root { --gr: 10px; }
+}
+
+:root, :root[data-theme="ink"] { --panel: #252E30; }
+
+:root[data-theme="paper"] { --panel: #E7E3DD; }
+
+:root, :root[data-theme="ink"] { --panel: #212A2C; }
+
+:root[data-theme="paper"] { --panel: #EBE7E1; }

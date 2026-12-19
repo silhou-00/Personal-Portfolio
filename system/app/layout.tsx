@@ -1,43 +1,43 @@
-import type { Metadata } from 'next';
-import { Archivo, Martian_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import { cn } from "@/lib/utils";
+import site from './data/site.json';
 
-const archivo = Archivo({
-  variable: '--font-archivo',
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   display: 'swap',
 });
 
-const martian = Martian_Mono({
-  variable: '--font-martian',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-});
-
-const DESCRIPTION =
-  'Assembling a DevSecOps career at the University of Makati, automating pipelines so teams ship faster without losing security.';
+const TITLE = `${site.name} · ${site.role}`;
+const DESCRIPTION = site.summary;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://matportfolio.vercel.app'),
-  title: 'Mathew Angelo Balanlay · Assembling DevSecOps Engineer',
+  title: TITLE,
   description: DESCRIPTION,
-  keywords: ['DevSecOps', 'DevOps', 'CI/CD', 'portfolio', 'IT', 'Philippines'],
-  authors: [{ name: 'Mathew Angelo Balanlay' }],
+  keywords: ['platform engineering', 'DevOps', 'CI/CD', 'portfolio', 'IT', 'Philippines'],
+  authors: [{ name: site.name }],
 
   openGraph: {
-    title: 'Mathew Angelo Balanlay · Assembling DevSecOps Engineer',
+    title: TITLE,
     description: DESCRIPTION,
     url: 'https://matportfolio.vercel.app/',
-    siteName: 'Mathew Angelo Balanlay Portfolio',
+    siteName: `${site.name} Portfolio`,
     images: [
       {
         url: '/Profile.jpg',
         width: 1200,
         height: 630,
-        alt: 'Mathew Angelo Balanlay Profile and Portfolio Preview',
+        alt: `${site.name} Profile and Portfolio Preview`,
       },
     ],
     locale: 'en_US',
@@ -46,18 +46,35 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Mathew Angelo Balanlay · Assembling DevSecOps Engineer',
+    title: TITLE,
     description: DESCRIPTION,
     images: ['/Profile.jpg'],
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#1E2729' },
+    { media: '(prefers-color-scheme: light)', color: '#EEEAE4' },
+  ],
+};
+
+// Runs before first paint: stored choice wins, else the OS setting (dark -> ink, light -> paper).
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='ink'&&t!=='paper')t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'ink';document.documentElement.dataset.theme=t})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={cn(archivo.variable, martian.variable)}>
-      <body className="antialiased">{children}</body>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

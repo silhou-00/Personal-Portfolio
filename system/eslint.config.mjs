@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build-time ASCII generators (Node CommonJS, not app code).
+    "scripts/**",
   ]),
 ]);
 

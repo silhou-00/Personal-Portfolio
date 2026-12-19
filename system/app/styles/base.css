@@ -1,0 +1,77 @@
+/* Ported from template-b-v15.html: reset, type, html/body, skip link, focus, scroll lock, scrollbar, theme swap. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--ground); color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+
+@media (max-width: 1023px) { html { scroll-padding-top: 72px; } }
+
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.63 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+
+ul, ol { list-style: none; }
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+::selection { background: var(--accent); color: var(--ground); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip { position: fixed; left: 12px; top: 12px; z-index: 100; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: var(--btn); color: var(--btn-ink); font: 500 14px/1.43 var(--sans); transform: translateY(-200%); }
+
+.skip:focus { transform: none; }
+
+.mono { font-family: var(--mono); font-size: 14px; line-height: 1.43; }
+
+.label { font: 400 13px/1.43 var(--mono); letter-spacing: .025em; text-transform: uppercase; color: var(--ink-2); }
+
+.label--accent { color: var(--accent); }
+
+.h2 { font: 600 clamp(30px, 3.4vw, 44px)/1.1 var(--sans); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; }
+
+.h3 { font: 600 19px/1.35 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+
+.lead { font: 400 clamp(17px, 1.5vw, 20px)/1.6 var(--sans); color: var(--ink-2); max-width: 40ch; text-wrap: pretty; }
+
+.body { font-size: 15px; line-height: 1.63; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; transition-delay: 0ms !important; }
+}
+
+html, body { background: var(--ground); color: var(--ink); }
+
+:root[data-theme="paper"] body::before { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+::view-transition-new(root) {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M50 4c9 0 14 6 22 8s17 6 19 15-2 13 2 21 4 17-2 24-14 9-20 14-12 10-21 10-14-5-22-9-16-6-20-14-2-15-4-23-5-15-1-23 11-11 18-15 12-8 29-8z'/%3E%3C/svg%3E") 0 0 / 0 0 no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M50 4c9 0 14 6 22 8s17 6 19 15-2 13 2 21 4 17-2 24-14 9-20 14-12 10-21 10-14-5-22-9-16-6-20-14-2-15-4-23-5-15-1-23 11-11 18-15 12-8 29-8z'/%3E%3C/svg%3E") 0 0 / 0 0 no-repeat;
+}
+
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--accent) var(--ground); } }
+
+::-webkit-scrollbar { width: 12px; height: 10px; }
+
+::-webkit-scrollbar-track { background: var(--ground) radial-gradient(circle, var(--ink-3) 0 1px, transparent 1.4px) center top / 12px 6px repeat-y; }
+
+::-webkit-scrollbar-thumb { background: var(--accent); border: 4px solid var(--ground); border-block-width: 2px; }
+
+::-webkit-scrollbar-thumb:hover { border-width: 3px; }
+
+::-webkit-scrollbar-corner { background: var(--ground); }
+
+html { scrollbar-gutter: stable; }
+
+html.is-locked { overflow: hidden; }
+
+[hidden] { display: none !important; }
