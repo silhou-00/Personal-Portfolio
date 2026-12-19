@@ -13,8 +13,9 @@
   --btn: #D1D1D1;      /* mdxcn primary button fill, lab(83.76) */
   --btn-ink: #07080B;
 
-  --sans: var(--font-geist-sans), 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Family names, not var(--font-geist-*): next/font adds an Arial-based 'Geist Fallback' that would draw → and ↗, which Google's Geist lacks, so the arrow buttons came out 4px wider than v15. The @font-face still comes from next/font. */
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --rail: 220px;   /* rev 4: user asked for the 220px rail back */
   --wrap: 1152px;      /* mdxcn content max-width */

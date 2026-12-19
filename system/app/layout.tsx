@@ -35,14 +35,6 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: 'https://matportfolio.vercel.app/',
     siteName: `${site.name} Portfolio`,
-    images: [
-      {
-        url: '/Profile.jpg',
-        width: 1200,
-        height: 630,
-        alt: `${site.name} Profile and Portfolio Preview`,
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -51,7 +43,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/Profile.jpg'],
   },
 };
 

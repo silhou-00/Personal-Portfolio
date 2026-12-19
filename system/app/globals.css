@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* The design lives in plain CSS ported from design/ascii-v1/template-b-v15.html.
    Order matters: tokens, then base, then one file per area. */
@@ -21,11 +19,3 @@
 @import "./styles/activity.css";
 @import "./styles/contact.css";
 @import "./styles/footer.css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-heading: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}

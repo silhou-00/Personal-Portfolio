@@ -12,7 +12,7 @@ const SHORT_NAME = (() => {
 
 /* Below 1024px: slim top bar with a menu button that opens the sheet.
    Open state locks scroll on <html> (html.is-locked), Escape closes and returns focus to the
-   button, the first link takes focus on open, and the sheet is inert while closed. */
+   button, the first link takes focus on open, the page behind is inert while open, and the sheet is inert while closed. */
 export default function TopBar() {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -23,6 +23,9 @@ export default function TopBar() {
     const html = document.documentElement;
     html.classList.add('is-locked');
     sheet.current?.querySelector<HTMLElement>('a')?.focus();
+    // keep Tab inside the bar and the sheet: the page behind is covered, so it must not take focus
+    const behind = [...document.querySelectorAll<HTMLElement>('main, footer, .rail')];
+    behind.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -36,6 +39,7 @@ export default function TopBar() {
     mq.addEventListener('change', onMq);
     return () => {
       html.classList.remove('is-locked');
+      behind.forEach((el) => (el.inert = false));
       removeEventListener('keydown', onKey);
       mq.removeEventListener('change', onMq);
     };

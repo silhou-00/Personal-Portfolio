@@ -4,7 +4,9 @@ import HeatTip from './HeatTip';
 /* Activity heatmap from template-b-v15.html: a grid of block glyphs, one per day, month labels on top,
    Mon / Wed / Fri down the side. Data is the public contribution calendar, fetched on the server and
    cached for 12 hours, so there is no loading state and no layout shift. If the API is down or slow
-   (5 s), the grid draws empty and the count line says so; the build never fails on it. The grid sizes
+   (5 s) during the build, the grid draws empty and the count line says so; the build never fails on it.
+   If it fails during a later revalidation of the live site, the render throws on purpose: Next then
+   keeps serving the last good page instead of caching an empty one, and tries again on the next request. The grid sizes
    its glyphs from the column width (container query, see activity.css), so no client script is needed. */
 
 type Day = { date: string; count: number; level: number };
@@ -57,6 +59,11 @@ const month = (iso: string) => new Date(`${iso}T00:00:00`).getMonth();
 
 export default async function Activity() {
   const data = await load();
+  /* Only the production build may fall back to the empty grid. A running production server throws, so
+     the stale page stays; dev keeps the fallback so an offline laptop still renders. */
+  if (!data && process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+    throw new Error('Contribution calendar unavailable; keeping the last good page');
+  }
   const ok = data !== null;
   const days = data ? data.days : emptyYear();
   const total = data ? data.total : 0;

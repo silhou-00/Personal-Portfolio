@@ -3,7 +3,7 @@
 Precomputed by `system/scripts/ascii/` (gen8.cjs, gen15.cjs). The JSON files are what ships; regenerate only
 when a source image changes.
 
-Files: portrait, maomao, miku, teto, sketch (footer drawing), maomao-small, miku-small, teto-small (footer cameos).
+Files: portrait, sketch (footer drawing), maomao-small, miku-small, teto-small (footer cameos).
 
 Each file has one object per theme:
 
@@ -23,3 +23,6 @@ Each file has one object per theme:
 Render rule (as in the v15 template): for row r take g.slice(r*cols, (r+1)*cols); for each non-space glyph j,
 fill with pal[ALPHA.indexOf(c[j])] at x = (j % cols) * cellWidth, y = floor(j / cols) * cellHeight.
 Cell width is 0.6em of a monospace font; row height follows the figure's box aspect.
+
+Note: gen8.cjs also writes full-size maomao/miku/teto JSON. Those are not used by the site and were removed; delete them again after
+regenerating (gen15.cjs produces the -small cameos from the same sources).

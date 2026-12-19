@@ -59,3 +59,8 @@
 .section .frame { padding-top: 48px; }
 
 @media (max-width: 640px) { .shead--l { grid-template-columns: 1fr; } .shead--l .meta { text-align: left; } }
+
+/* 404 page: no rail, content centred in the viewport. */
+.main.nf { margin-left: 0; min-height: 100svh; display: grid; align-items: center; }
+.nf .wrap { display: grid; justify-items: start; gap: 18px; }
+.nf .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
