@@ -70,8 +70,7 @@ export default function TopBar() {
         <div className="sheet__foot">
           <a className="tlink" href={site.links.github} target="_blank" rel="noopener">GitHub ↗</a>
           <a className="tlink" href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
-          {/* Phase 2: open résumé modal */}
-          <a className="tlink" href={site.resume} target="_blank" rel="noopener">Résumé ↗</a>
+          <button className="tlink" type="button" data-resume>Résumé ↗</button>
         </div>
       </div>
     </>

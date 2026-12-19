@@ -8,6 +8,10 @@
 @import "./styles/base.css";
 @import "./styles/rail.css";
 @import "./styles/sections.css";
+@import "./styles/buttons.css";
+@import "./styles/hero.css";
+@import "./styles/resume.css";
+@import "./styles/scan.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import site from './data/site.json';
+import ScanIntro from './components/site/ScanIntro';
+import ResumeModal from './components/site/ResumeModal';
+import GoLinks from './components/site/GoLinks';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -60,7 +63,10 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: stored choice wins, else the OS setting (dark -> ink, light -> paper).
-const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='ink'&&t!=='paper')t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'ink';document.documentElement.dataset.theme=t})()`;
+// Then the scan-in flag (rev 9m): the scan plays once per tab, always with ?intro, never with reduced motion.
+// html.scan hides the first screen until the scan canvas is ready (see styles/scan.css); the 4s
+// failsafe drops it if the scan never started, so a failed script cannot leave the page blank.
+const HEAD_SCRIPT = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='ink'&&t!=='paper')t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'ink';d.dataset.theme=t;var q=/[?&]intro(=|&|$)/.test(location.search),s=null;try{s=sessionStorage.getItem('scan-seen')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(q||!s))d.classList.add('scan');setTimeout(function(){if(d.classList.contains('scan')&&!d.classList.contains('scan-ready'))d.classList.remove('scan')},4000)})()`;
 
 export default function RootLayout({
   children,
@@ -72,9 +78,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ResumeModal />
+        <GoLinks />
+        <ScanIntro />
+      </body>
     </html>
   );
 }

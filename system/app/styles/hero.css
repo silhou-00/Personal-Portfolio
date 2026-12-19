@@ -1,0 +1,153 @@
+/* Hero, portrait and proof strip. Ported from template-b-v15.html in original order; rules for variants v15 never renders (hero--l, spread, spot, display title, proof logos) are left out. */
+
+.lead b { color: var(--ink); font-weight: 500; }
+
+.portrait { position: relative; aspect-ratio: 1; container-type: inline-size; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+
+.portrait pre { position: absolute; inset: 0; margin: 0; font-family: var(--mono); line-height: 1; letter-spacing: 0; white-space: pre; color: var(--ink); overflow: hidden; user-select: none; }
+
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+
+.hero--v2 .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "eyebrow eyebrow" "title title" "copy figure"; column-gap: clamp(32px, 5vw, 80px); align-items: start; }
+
+.hero--v2 .hero__copy { display: contents; }
+
+.hero--v2 .status { grid-area: eyebrow; display: inline-flex; gap: 10px; align-items: center; font: 400 14px/1.43 var(--mono); color: var(--ink-2); margin-bottom: 24px; }
+
+.hero--v2 .status .dot { color: var(--accent); }
+
+.hero--v2 .hero__left { grid-area: copy; display: grid; gap: 24px; align-content: start; transform-origin: 0 0; }
+
+.hero--v2 .lead { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.55; max-width: 34ch; }
+
+.hero--v2 .side { font: 400 15px/1.6 var(--sans); color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+
+.hero--v2 .side .tlink { color: var(--accent); background-image: linear-gradient(currentColor, currentColor); }
+
+.hero--v2 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero--v2 .btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
+
+.hero--v2 .portrait { grid-area: figure; width: 100%; max-width: 500px; justify-self: end; cursor: pointer; outline-offset: 6px; -webkit-mask-image: none; mask-image: none; }
+
+.hero--v2 .portrait pre { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); transition: opacity 320ms var(--ease); }
+
+.hero--v2 .portrait img { opacity: 1; clip-path: inset(0 0 100% 0); transform: scale(1.03); transition: clip-path 380ms var(--ease), transform 600ms var(--ease-enter); -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent); }
+
+.hero--v2 .portrait.is-photo img { clip-path: inset(0 0 0 0); transform: none; transition: clip-path 560ms var(--ease-enter), transform 900ms var(--ease-enter); }
+
+.hero--v2 .portrait.is-photo pre { opacity: 0; transition-delay: 120ms; }
+
+@media (hover: hover) and (pointer: fine) { .hero--v2 .portrait:hover img { clip-path: inset(0 0 0 0); transform: none; transition: clip-path 560ms var(--ease-enter), transform 900ms var(--ease-enter); } .hero--v2 .portrait:hover pre { opacity: 0; transition-delay: 120ms; } }
+
+@media (max-width: 1023px) {
+  .hero--v2 .wrap { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "copy" "figure"; }
+  .hero--v2 .portrait { justify-self: start; max-width: 440px; margin-top: 48px; }
+}
+
+.hero--v2 .side .tlink { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+
+.hero--v2 .portrait pre { font-weight: 700; }
+
+.hero--v2 .wrap { grid-template-areas: "copy figure"; align-items: center; }
+
+.hero--v2 .hero__copy { display: grid; grid-area: copy; align-content: center; }
+
+.hero--v2 .hero__copy > .status, .hero--v2 .hero__copy > .hero__left { grid-area: auto; }
+
+.hero--v2 .status { margin-bottom: 28px; }
+
+.hero--v2 .hero__left { transform-origin: 0 0; }
+
+.hero--v2 .portrait { aspect-ratio: 4 / 5; max-width: 460px; }
+
+.hero--v2 .portrait pre { font-weight: 400; }
+
+@media (max-width: 1023px) { .hero--v2 .wrap { grid-template-areas: "copy" "figure"; } }
+
+.proof { margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 26px; max-width: 560px; }
+
+.proof__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+.proof__nums > div { display: grid; gap: 6px; align-content: start; }
+
+.proof__nums dd { font: 400 clamp(30px, 3vw, 42px)/1 var(--mono); letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.proof__nums dt { font: 400 12px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink-2); text-wrap: balance; }
+
+@media (max-width: 640px) { .proof__nums { gap: 12px; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero--v2 .portrait:hover img { clip-path: none; transform: none; transition: none; }
+  .hero--v2 .portrait:hover pre { opacity: 1; transition-delay: 0ms; }
+}
+
+.hero--v2 .portrait.is-photo img, .hero--v2 .portrait:focus-visible img { clip-path: none; transform: none; opacity: 1; -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent); transition: opacity 420ms var(--ease); }
+
+.hero--v2 .portrait.is-photo pre, .hero--v2 .portrait:focus-visible pre { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--v2 .portrait img { clip-path: none !important; opacity: 0; transition: opacity 200ms linear; }
+  .hero--v2 .portrait:hover img { opacity: 1; } .hero--v2 .portrait:hover pre { opacity: 0; }
+}
+
+.hero--v2 .wrap { align-items: center; }
+
+.hero--v2 .lead { font-size: clamp(18px, min(1.7vw, 2.7svh), 23px); }
+
+.hero--v2 .status { margin-bottom: clamp(16px, 3svh, 28px); }
+
+.hero--v2 .hero__left { gap: clamp(16px, 2.6svh, 24px); }
+
+.hero--v2 .portrait { aspect-ratio: 4 / 5; width: auto; max-width: none; height: min(calc(100svh - clamp(68px, 11svh, 136px)), 760px); justify-self: end; -webkit-mask-image: none; mask-image: none; }
+
+.hero--v2 .portrait canvas.ascii { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 360ms var(--ease);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+
+.hero--v2 .portrait img { clip-path: none !important; transform: none !important; opacity: 0; transition: opacity 420ms var(--ease) !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent) !important; mask-image: linear-gradient(to bottom, #000 86%, transparent) !important; }
+
+.hero--v2 .portrait.is-photo img, .hero--v2 .portrait:focus-visible img { opacity: 1; }
+
+.hero--v2 .portrait.is-photo canvas, .hero--v2 .portrait:focus-visible canvas { opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero--v2 .portrait:hover img { opacity: 1; }
+  .hero--v2 .portrait:hover canvas { opacity: 0; }
+}
+
+canvas.ascii { -webkit-mask-size: 100% 300%; mask-size: 100% 300%; }
+
+.hero--v2 .portrait canvas.ascii.is-drawn { animation: glyphs-in 1100ms var(--ease-enter) both; }
+
+@keyframes glyphs-in { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+
+.proof { margin-top: 4px; padding-top: clamp(16px, 2.6svh, 24px); }
+
+@media (max-width: 1023px) {
+  .hero--v2 .portrait { height: auto; width: min(100%, 460px); justify-self: start; margin-top: 32px; }
+}
+
+.ascii-pre { position: absolute; inset: auto 0 0 0; margin: 0; font-family: var(--mono); line-height: 1; letter-spacing: 0; white-space: pre; color: var(--ink-2); overflow: hidden; pointer-events: none; }
+
+.hero--v2 .portrait { height: auto; width: min(calc(100% + clamp(32px, 5vw, 80px) - 28px), calc(min(100svh - clamp(68px, 11svh, 136px), 760px) * .8)); }
+
+@media (min-width: 1024px) { .hero--v2 .wrap { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); } }
+
+.hero--v2 .status { font-size: clamp(14px, 1.12vw, 16px); }
+
+.hero--v2 .lead { font-size: clamp(20px, min(2.16vw, 3.9svh), 31px); line-height: 1.4; max-width: none; letter-spacing: -.012em; }
+
+.hero--v2 .side { font-size: clamp(15px, 1.25vw, 18px); }
+
+.hero--v2 .side .tlink { font-size: inherit; }
+
+.hero--v2 .hero__left .btn { font-size: clamp(16px, 1.3vw, 19px); height: clamp(48px, 3.9vw, 56px); padding: 0 clamp(22px, 1.95vw, 28px); }
+
+.hero--v2 .hero__left { gap: clamp(22px, 2.3svh, 28px); }
+
+.proof { max-width: none; }
+
+.proof__nums dd { font-size: clamp(34px, 3.8vw, 56px); }
+
+.proof__nums dt { font-size: clamp(12px, 1vw, 15px); }

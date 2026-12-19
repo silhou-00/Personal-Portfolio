@@ -1,0 +1,50 @@
+/* Resume modal. Ported from template-b-v15.html in original order. */
+
+.rmodal { position: fixed; inset: 0; z-index: 72; display: grid; place-items: center; padding: 24px; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity 220ms var(--ease), visibility 0s linear 220ms; }
+
+.rmodal[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 260ms var(--ease), visibility 0s; }
+
+.rmodal__box { width: min(980px, 100%); height: min(92svh, 1200px); display: grid; grid-template-rows: auto 1fr; background: var(--ground); border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); transform: translateY(16px) scale(.98); opacity: 0; transition: transform 300ms var(--ease-enter), opacity 220ms var(--ease); }
+
+.rmodal[data-open="true"] .rmodal__box { transform: none; opacity: 1; }
+
+.rmodal__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); }
+
+.rmodal__title { font: 600 15px/1.3 var(--sans); }
+
+.rmodal__title span { margin-left: 10px; font: 400 12px/1 var(--mono); color: var(--ink-2); }
+
+.rmodal__actions { display: flex; gap: 4px; }
+
+.rmodal__actions a, .rmodal__actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; font: 400 13px/1 var(--mono); color: var(--ink-2); transition: color 120ms var(--ease), background-color 120ms var(--ease); }
+
+.rmodal__actions a:hover, .rmodal__actions button:hover { color: var(--ink); background: var(--raise); }
+
+.rmodal__body { position: relative; background: #525659; }
+
+.rmodal__body iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.rmodal__fallback { position: absolute; inset: auto 0 0 0; padding: 10px 16px; font: 400 12px/1.4 var(--mono); color: #E8E8E8; background: rgba(0, 0, 0, .5); }
+
+@media (max-width: 640px) { .rmodal { padding: 0; } .rmodal__box { height: 100svh; border: 0; } .rmodal__actions .lbl { display: none; } }
+
+
+.rmodal__box { border-radius: var(--r); }
+
+@supports (corner-shape: squircle) {
+  .rmodal__box { corner-shape: squircle; border-radius: calc(var(--r) * 1.8); }
+}
+
+.rmodal__box { overflow: hidden; }
+
+.rmodal__fallback a { color: #fff; }
+
+/* Below 768px phone browsers do not render PDFs inline: the iframe gives way to one link.
+   (v15 showed a small "open it in a new tab" bar over the iframe; this is the stronger version.) */
+.rmodal__fallback { display: none; }
+
+@media (max-width: 768px) {
+  .rmodal__body iframe, .rmodal__actions .rmodal__print { display: none; }
+  .rmodal__fallback { position: static; display: grid; place-items: center; height: 100%; padding: 24px; background: none; font-size: 15px; }
+  .rmodal__fallback .tlink { min-height: 44px; color: #fff; }
+}

@@ -1,0 +1,35 @@
+/* Buttons. Ported from template-b-v15.html (.btn rules in original order; --scan-wait is the scan-in wait state). */
+
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font: 500 15px/1 var(--sans); border: 1px solid transparent; transition: background-color var(--t-out) var(--ease), border-color var(--t-out) var(--ease), transform var(--t-out) var(--ease); }
+
+.btn--primary { background: var(--btn); color: var(--btn-ink); }
+
+.btn--secondary { background: var(--raise); color: var(--ink); border-color: var(--line); }
+
+.btn .arr { display: inline-block; transition: transform var(--t-out) var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); transition-duration: var(--t-in); }
+  .btn--primary:hover { background: #E6E7E9; }
+  .btn--secondary:hover { border-color: var(--ink-3); background: #16171A; }
+  .btn:hover .arr { transform: translateX(3px); }
+}
+
+.btn:active { transform: translateY(1px) scale(.985); transition-duration: var(--t-press); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--btn-hover); }
+  .btn--secondary:hover { background: var(--sec-hover); }
+}
+
+.btn { border-radius: var(--r-s); }
+
+.btn { font-weight: 500; }
+
+.btn--secondary { background: transparent; border-color: var(--line); }
+
+@media (hover: hover) and (pointer: fine) { .btn--secondary:hover { background: var(--sec-hover); border-color: var(--ink-3); } .btn--primary:hover { background: var(--btn-hover); } }
+
+.btn.scan-wait { background-color: transparent !important; border-color: transparent !important; }
+
+.btn { transition-property: background-color, border-color, color, box-shadow, transform; }

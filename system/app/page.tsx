@@ -1,5 +1,6 @@
 import site from './data/site.json';
 import Rail from './components/site/Rail';
+import Hero from './components/hero/Hero';
 
 /* Skeleton from template-b-v15.html: same ids, wrappers and hidden headings.
    Section content arrives phase by phase. */
@@ -10,10 +11,7 @@ export default function Home() {
       <Rail />
 
       <main className="main" id="content">
-        <section className="hero hero--v2" id="top" data-enter aria-labelledby="hero-h">
-          <h1 className="sr" id="hero-h">{site.name}</h1>
-          {/* Phase 2: hero */}
-        </section>
+        <Hero />
 
         <section className="section" id="experience" aria-labelledby="h-exp">
           <div className="wrap">

@@ -36,10 +36,9 @@ export default function Rail() {
           <a className="tlink" href={site.links.linkedin} target="_blank" rel="noopener">
             LinkedIn <span aria-hidden="true">↗</span>
           </a>
-          {/* Phase 2: open résumé modal */}
-          <a className="tlink" href={site.resume} target="_blank" rel="noopener">
+          <button className="tlink" type="button" data-resume>
             Résumé <span aria-hidden="true">↗</span>
-          </a>
+          </button>
           <p className="rail__meta">{site.location}</p>
         </div>
       </aside>

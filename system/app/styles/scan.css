@@ -1,0 +1,14 @@
+/* Scan-in preloader. Ported from template-b-v15.html in original order. */
+
+html.scan:not(.scan-ready) body::after { content: ''; position: fixed; inset: 0; z-index: 85; background: var(--ground); pointer-events: none; }
+
+html.scan-played .hero--v2 .portrait canvas.ascii.is-drawn { animation: none; }
+
+.scanfield { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 85; pointer-events: none; }
+
+.scanline { position: fixed; left: 0; right: 0; top: 0; height: 1px; z-index: 90; pointer-events: none; background: var(--accent); will-change: transform, opacity; transition: opacity 320ms var(--ease);
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 -28px 36px -18px color-mix(in srgb, var(--accent) 28%, transparent); }
+
+@media (prefers-reduced-motion: reduce) { .scanline, .scanfield { display: none; } html.scan body::after { display: none; } }
+
+html.scan .hero .btn { transition: none; }
