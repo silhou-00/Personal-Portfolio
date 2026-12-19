@@ -18,6 +18,7 @@
 @import "./styles/projects.css";
 @import "./styles/certs.css";
 @import "./styles/community.css";
+@import "./styles/activity.css";
 
 @custom-variant dark (&:is(.dark *));
 

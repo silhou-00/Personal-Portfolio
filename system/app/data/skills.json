@@ -6,42 +6,58 @@
         {
           "name": "Docker",
           "icon": "/stack/docker.svg",
-          "color": "#6172FF"
+          "color": "#6172FF",
+          "colorDark": "#6172FF",
+          "colorLight": "#6172FF"
         },
         {
           "name": "GitHub Actions",
           "icon": "/stack/githubactions.svg",
-          "color": "#2088FF"
+          "color": "#2088FF",
+          "colorDark": "#2088FF",
+          "colorLight": ""
         },
         {
           "name": "Ansible",
           "icon": "/stack/ansible.svg",
-          "color": "#EE0000"
+          "color": "#EE0000",
+          "colorDark": "#EE0000",
+          "colorLight": "#EE0000"
         },
         {
           "name": "Node.js",
           "icon": "/stack/nodedotjs.svg",
-          "color": "#5FA04E"
+          "color": "#5FA04E",
+          "colorDark": "#5FA04E",
+          "colorLight": ""
         },
         {
           "name": "Python",
           "icon": "/stack/python.svg",
-          "color": "#3776AB"
+          "color": "#3776AB",
+          "colorDark": "#3776AB",
+          "colorLight": "#3776AB"
         },
         {
           "name": "PostgreSQL",
           "icon": "/stack/postgresql.svg",
-          "color": "#4169E1"
+          "color": "#4169E1",
+          "colorDark": "#4169E1",
+          "colorLight": "#4169E1"
         },
         {
           "name": "Supabase",
           "icon": "/stack/supabase.svg",
-          "color": "#3FCF8E"
+          "color": "#3FCF8E",
+          "colorDark": "#3FCF8E",
+          "colorLight": ""
         },
         {
           "name": "SQLite",
           "icon": "/stack/sqlite.svg",
-          "color": "#003B57"
+          "color": "#003B57",
+          "colorDark": "",
+          "colorLight": "#003B57"
         }
       ]
     },
@@ -51,47 +67,65 @@
         {
           "name": "TypeScript",
           "icon": "/stack/typescript.svg",
-          "color": "#3178C6"
+          "color": "#3178C6",
+          "colorDark": "#3178C6",
+          "colorLight": "#3178C6"
         },
         {
           "name": "React",
           "icon": "/stack/react.svg",
-          "color": "#61DAFB"
+          "color": "#61DAFB",
+          "colorDark": "#61DAFB",
+          "colorLight": ""
         },
         {
           "name": "Next.js",
           "icon": "/stack/nextdotjs.svg",
-          "color": "#000000"
+          "color": "#000000",
+          "colorDark": "",
+          "colorLight": "#000000"
         },
         {
           "name": "TanStack",
           "icon": "/stack/tanstack.svg",
-          "color": "#ECE8D1"
+          "color": "#ECE8D1",
+          "colorDark": "#ECE8D1",
+          "colorLight": ""
         },
         {
           "name": "Tailwind CSS",
           "icon": "/stack/tailwindcss.svg",
-          "color": "#06B6D4"
+          "color": "#06B6D4",
+          "colorDark": "#06B6D4",
+          "colorLight": ""
         },
         {
           "name": "Vite",
           "icon": "/stack/vite.svg",
-          "color": "#9135FF"
+          "color": "#9135FF",
+          "colorDark": "#9135FF",
+          "colorLight": "#9135FF"
         },
         {
           "name": "React Native · Expo",
           "icon": "/stack/expo.svg",
-          "color": "#1C2024"
+          "color": "#1C2024",
+          "colorDark": "",
+          "colorLight": "#1C2024"
         },
         {
           "name": "Electron",
           "icon": "/stack/electron.svg",
-          "color": "#47848F"
+          "color": "#47848F",
+          "colorDark": "#47848F",
+          "colorLight": "#47848F"
         },
         {
           "name": "Flutter",
           "icon": "/stack/flutter.svg",
-          "color": "#02569B"
+          "color": "#02569B",
+          "colorDark": "",
+          "colorLight": "#02569B"
         }
       ]
     }

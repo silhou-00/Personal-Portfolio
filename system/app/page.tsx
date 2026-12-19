@@ -8,6 +8,8 @@ import ProjectModal from './components/projects/ProjectModal';
 import Certifications from './components/certifications/Certifications';
 import CertModal from './components/certifications/CertModal';
 import Community from './components/community/Community';
+import Activity from './components/activity/Activity';
+import Stack from './components/stack/Stack';
 import Reveal from './components/site/Reveal';
 
 /* Skeleton from template-b-v15.html: same ids, wrappers and hidden headings.
@@ -53,14 +55,14 @@ export default function Home() {
         <section className="section" id="activity" aria-labelledby="h-act">
           <div className="wrap">
             <h2 className="sr" id="h-act">Activity</h2>
-            {/* Phase 2: activity */}
+            <Activity />
           </div>
         </section>
 
         <section className="section" id="stack" aria-labelledby="h-stack">
           <div className="wrap">
             <h2 className="sr" id="h-stack">Stack</h2>
-            {/* Phase 2: stack */}
+            <Stack />
           </div>
         </section>
 
