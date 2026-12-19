@@ -1,0 +1,161 @@
+/* Ported from template-b-v15.html (project cards, grid, side panel and gallery strip), in v15 rule order. */
+
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 24px; }
+
+.pcard { display: grid; gap: 14px; text-align: left; align-content: start; transition: transform 180ms var(--ease); }
+
+.pcard__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--raise); border: 1px solid var(--line); }
+
+.pcard__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 400ms var(--ease); }
+
+.pcard__media[data-fit="contain"] img { object-fit: contain; padding: 14px 0 0; object-position: bottom center; }
+
+.pcard__media[data-fit="wide"] img { object-fit: contain; padding: 0 16px; object-position: center; }
+
+.pcard__top { display: flex; justify-content: space-between; gap: 12px; font: 400 12px/1.43 var(--mono); letter-spacing: .025em; text-transform: uppercase; color: var(--ink-2); }
+
+.pcard__desc { font-size: 15px; line-height: 1.55; color: var(--ink-2); margin-top: -8px; }
+
+.pcard__stack { font: 400 12px/1.6 var(--mono); color: var(--ink-2); }
+
+@media (hover: hover) and (pointer: fine) {.pcard:hover { transform: translateY(-2px); }.pcard:hover .pcard__media img { transform: scale(1.025); transition-duration: 600ms; }.pcard:hover .h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+
+.scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease), visibility 0s linear 240ms; }
+
+.scrim[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 300ms var(--ease), visibility 0s; }
+
+.ppanel { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(720px, 100%); background: var(--ground); border-left: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform 240ms cubic-bezier(.32, .72, 0, 1), visibility 0s linear 240ms; }
+
+.ppanel[data-open="true"] { transform: none; visibility: visible; transition: transform 420ms cubic-bezier(.32, .72, 0, 1), visibility 0s; }
+
+.ppanel__bar { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+
+.ppanel__close { min-height: 44px; min-width: 44px; font: 400 13px/1 var(--mono); color: var(--ink-2); }
+
+.ppanel__close:hover { color: var(--ink); }
+
+.ppanel__body { overflow-y: auto; padding: 32px 24px 48px; display: grid; gap: 28px; align-content: start; }
+
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
+
+.strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--raise); border: 1px solid var(--line); scroll-snap-align: start; }
+
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 10px 16px; font-size: 15px; }
+
+.kv dt { font: 400 13px/1.6 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .025em; }
+
+.kv dd { color: var(--ink); }
+
+.scrim { background: var(--scrim); }
+
+.pcard[hidden] { display: none; }
+
+.pgrid { gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: stretch; transition: opacity 140ms var(--ease); }
+
+.pcard { display: flex; flex-direction: column; gap: 0; height: 100%; border: 1px solid var(--line); background: var(--ground); transition: border-color 180ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+
+.pcard__media { border: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
+
+.pcard__body { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; flex: 1; }
+
+.pcard__meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 400 12px/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); }
+
+.pcard__flags { display: inline-flex; gap: 12px; text-transform: none; letter-spacing: 0; }
+
+.pcard__flags span { display: inline-flex; align-items: center; gap: 5px; }
+
+.pcard__flags span::before { content: ''; width: 6px; height: 6px; background: var(--accent); }
+
+.pcard .h3 { font-size: 18px; line-height: 1.3; }
+
+.pcard__desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+
+.pcard__stack { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); font: 400 12px/1.5 var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (hover: hover) and (pointer: fine) {.pcard:hover { border-color: var(--ink-3); transform: translateY(-3px); box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .45); }.pcard:hover .pcard__media img { transform: scale(1.025); }
+}
+
+.pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.pcard, .ppanel { border-radius: var(--r); }
+
+.pcard__mat { border-radius: var(--r-s); }
+
+@supports (corner-shape: squircle) {.pcard { corner-shape: squircle; border-radius: calc(var(--r) * 1.8); }
+}
+
+.pcard { background: var(--ground); overflow: hidden; }
+
+.pcard__media { aspect-ratio: 16 / 10; padding: 12px 12px 0; border: 0; background: transparent; }
+
+.pcard__mat { position: relative; height: 100%; overflow: hidden; background: var(--raise); isolation: isolate; }
+
+.pcard__mat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: grayscale(1) contrast(1.08); transition: filter 520ms var(--ease), transform 600ms var(--ease-enter); }
+
+.pcard__media[data-fit="contain"] .pcard__mat img { object-fit: contain; padding: 12px; }
+
+.pcard__media[data-fit="wide"] .pcard__mat img { object-fit: contain; padding: 0 12px; }
+
+.pcard__mat::before, .pcard__mat::after { content: ''; position: absolute; inset: 0; pointer-events: none; transition: opacity 520ms var(--ease); z-index: 1; }
+
+.pcard__mat::before { background: var(--ground); mix-blend-mode: color; opacity: .9; }
+
+.pcard__mat::after { background: radial-gradient(circle at center, transparent 0 .7px, var(--ground) 1.15px) 0 0 / 3px 3px; opacity: .3; }
+
+:root[data-theme="paper"] .pcard__mat::after { opacity: .22; }
+
+:root[data-theme="ink"] .pcard__mat img { filter: grayscale(1) contrast(1.05) brightness(.88); }
+
+.pcard__body { padding: 18px 20px 20px; gap: 8px; }
+
+.pcard__meta { font-size: 12px; letter-spacing: .05em; color: var(--ink-2); }
+
+.pcard__flags span::before { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.pcard .h3 { font: 500 18px/1.3 var(--sans); letter-spacing: -.015em; }
+
+.pcard__desc { font-size: 14.5px; }
+
+.pcard__stack { margin-top: 10px; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; white-space: normal; overflow: visible; text-overflow: clip; font-size: 12px; color: var(--ink-2); }
+
+.pcard__stack .more { color: var(--ink-3); }
+
+@media (hover: hover) and (pointer: fine) {.pcard:hover { transform: translateY(-2px); border-color: var(--ink-3); box-shadow: 0 14px 30px -20px rgba(0, 0, 0, .5); }.pcard:hover .pcard__mat img { filter: none; transform: scale(1.02); }.pcard:hover .pcard__mat::before, .pcard:hover .pcard__mat::after { opacity: 0; }
+}
+
+.pcard:focus-visible .pcard__mat img { filter: none; }
+
+.pcard:focus-visible .pcard__mat::before, .pcard:focus-visible .pcard__mat::after { opacity: 0; }
+
+.pcard__media .pcard__mat img, .pcard__media[data-fit] .pcard__mat img { object-fit: cover; object-position: center top; padding: 0; }
+
+.pcard .h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pcard__desc { min-height: calc(2em * 1.55); flex: 0 0 auto; }
+
+.pcard__body { grid-auto-rows: auto; }
+
+.pcard__stack { margin-top: auto; min-height: calc(12px * 1.5 + 14px); }
+
+.pcard__mat img, :root[data-theme="ink"] .pcard__mat img { filter: none !important; }
+
+.pcard__mat::before, .pcard__mat::after { content: none !important; }
+
+@media (hover: hover) and (pointer: fine) {.pcard:hover .pcard__mat img { transform: scale(1.03); } }
+
+/* Port additions: v15 set these inline in its panel markup. */
+.ppanel__head { margin: 0; }
+
+.ppanel__head .lead { max-width: none; }
+
+.ppanel__long { font-size: 16px; color: var(--ink); }
+
+.kv__links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+.kv__links .tlink { min-height: 44px; }
+
+.strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The strip is a scroll container, so its min-content height is 0 and a short viewport squeezed it flat. Rows keep their content height; the body scrolls. */
+.ppanel__body { grid-auto-rows: max-content; }

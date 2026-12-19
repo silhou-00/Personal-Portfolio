@@ -1,0 +1,22 @@
+/* Ported from template-b-v15.html (reveal: .rv entrance, tab-swap rise, is-leaving), in v15 rule order. */
+
+.panel-swap { animation: swap 200ms var(--ease) both; }
+
+@keyframes swap { from { opacity: 0; transform: translateY(4px); } }
+
+.rv { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-enter), transform 760ms var(--ease-enter); transition-delay: calc(var(--i, 0) * 60ms); }
+
+.is-in .rv { opacity: 1; transform: none; }
+
+.swap-in > * { animation: rise 460ms var(--ease-enter) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+.is-leaving { opacity: 0 !important; transform: translateY(-6px) !important; transition: opacity 140ms var(--ease), transform 140ms var(--ease) !important; transition-delay: 0ms !important; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+.arrive .rv { transition-duration: 700ms, 820ms; }
+
+@media (prefers-reduced-motion: reduce) {.rv { opacity: 1 !important; transform: none !important; transition: none !important; }.swap-in > * { animation: none; }
+}
+
+.no-tr .rv { transition: none !important; }

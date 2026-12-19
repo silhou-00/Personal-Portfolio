@@ -1,0 +1,56 @@
+/* Ported from template-b-v15.html (fused (gooey) tabs and the shared panel surface), in v15 rule order. */
+
+.goo__bar { position: relative; }
+
+.goo__list { position: relative; display: flex; gap: 2px; padding: 0 calc(var(--gr) * 2); }
+
+.goo__tab { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; font: 500 15px/1 var(--sans); color: var(--ink-3); border-radius: var(--gr) var(--gr) 0 0; transition: color 220ms var(--ease); white-space: nowrap; }
+
+.goo__tab .n { margin-left: 8px; font: 400 12px/1 var(--mono); color: var(--ink-3); transition: color 220ms var(--ease); }
+
+.goo__tab[aria-selected="true"] { color: var(--ink); }
+
+.goo__tab[aria-selected="true"] .n { color: var(--live); }
+
+@media (hover: hover) and (pointer: fine) {.goo__tab:not([aria-selected="true"]):hover { color: var(--ink-2); } }
+
+.goo__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: calc(var(--gr) - 2px); }
+
+.goo__ind { position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: 0; background: var(--raise); border-radius: var(--gr) var(--gr) 0 0; will-change: transform, width; }
+
+.goo__ind::before, .goo__ind::after { content: ''; position: absolute; bottom: 0; width: var(--gr); height: var(--gr); pointer-events: none; }
+
+.goo__ind::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--gr) - .6px), var(--raise) var(--gr)); }
+
+.goo__ind::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--gr) - .6px), var(--raise) var(--gr)); }
+
+.goo__panel { position: relative; background: var(--raise); border-radius: var(--gr); padding: clamp(20px, 2.4vw, 32px); }
+
+.goo__panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.exp-tabs { margin: 0; }
+
+#proj-filter { margin: 0; }
+
+.goo__panel--grid .pgrid { margin: 0; }
+
+.goo__panel .pcard { background: var(--ground); }
+
+@media (max-width: 640px) {.goo__list { padding: 0 var(--gr); gap: 0; overflow: visible; }.goo__tab { padding: 0 11px; font-size: 14px; min-height: 44px; }.goo__tab .n { margin-left: 5px; }.goo__panel { border-top-left-radius: 0; padding: 16px; }
+}
+
+@media (max-width: 420px) {.goo__tab { padding: 0 9px; font-size: 13.5px; }.goo__tab .n { display: none; } }
+
+.goo__tab { min-width: 44px; justify-content: center; }
+
+.goo__panel { background: var(--panel); }
+
+.goo__ind { background: var(--panel); }
+
+.goo__ind::before { background: radial-gradient(circle at 0 0, transparent calc(var(--gr) - .6px), var(--panel) var(--gr)); }
+
+.goo__ind::after { background: radial-gradient(circle at 100% 0, transparent calc(var(--gr) - .6px), var(--panel) var(--gr)); }
+
+.goo__tab[aria-selected="true"] .n { color: var(--ink-2); }
+
+.goo__panel .pcard { background: var(--ground); }

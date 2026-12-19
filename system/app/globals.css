@@ -12,6 +12,10 @@
 @import "./styles/hero.css";
 @import "./styles/resume.css";
 @import "./styles/scan.css";
+@import "./styles/reveal.css";
+@import "./styles/goo.css";
+@import "./styles/experience.css";
+@import "./styles/projects.css";
 
 @custom-variant dark (&:is(.dark *));
 

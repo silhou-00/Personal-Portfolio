@@ -1,6 +1,11 @@
 import site from './data/site.json';
+import projects from './data/projects.json';
 import Rail from './components/site/Rail';
 import Hero from './components/hero/Hero';
+import Experience from './components/experience/Experience';
+import Projects from './components/projects/Projects';
+import ProjectModal from './components/projects/ProjectModal';
+import Reveal from './components/site/Reveal';
 
 /* Skeleton from template-b-v15.html: same ids, wrappers and hidden headings.
    Section content arrives phase by phase. */
@@ -9,6 +14,7 @@ export default function Home() {
     <>
       <a className="skip" href="#content">Skip to content</a>
       <Rail />
+      <Reveal />
 
       <main className="main" id="content">
         <Hero />
@@ -16,14 +22,14 @@ export default function Home() {
         <section className="section" id="experience" aria-labelledby="h-exp">
           <div className="wrap">
             <h2 className="sr" id="h-exp">Experience</h2>
-            {/* Phase 2: experience */}
+            <Experience />
           </div>
         </section>
 
         <section className="section" id="projects" aria-labelledby="h-proj">
           <div className="wrap">
             <h2 className="sr" id="h-proj">Projects</h2>
-            {/* Phase 2: projects */}
+            <Projects />
           </div>
         </section>
 
@@ -70,6 +76,8 @@ export default function Home() {
           {/* Phase 2: footer */}
         </div>
       </footer>
+
+      <ProjectModal projects={projects} />
     </>
   );
 }
