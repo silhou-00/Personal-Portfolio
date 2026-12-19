@@ -1,0 +1,72 @@
+/* Ported from template-b-v15.html (rev 9o): the shared image viewer (.modal) and the icon-only credentials, in v15 rule order. */
+
+.modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .8); opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease), visibility 0s linear 200ms; }
+
+.modal[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 240ms var(--ease), visibility 0s; }
+
+.modal figure { display: grid; gap: 12px; max-width: min(1100px, 100%); transform: scale(.97); transition: transform 240ms var(--ease-enter); }
+
+.modal[data-open="true"] figure { transform: none; }
+
+.modal img { max-height: 80vh; width: auto; margin: 0 auto; border: 1px solid var(--line); }
+
+.modal__bar { display: flex; justify-content: space-between; gap: 16px; font: 400 13px/1.43 var(--mono); color: var(--ink-2); }
+
+.modal__bar button { min-height: 44px; color: var(--ink-2); }
+
+.modal__bar button:hover { color: var(--ink); }
+
+.modal { background: color-mix(in srgb, var(--ground) 86%, transparent); }
+
+.creds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+
+.cred { display: grid; grid-template-rows: auto 1fr auto; gap: 14px; justify-items: start; text-align: left; padding: 20px; min-height: 196px; border: 1px solid var(--line); background: var(--ground); transition: border-color 180ms var(--ease), transform 220ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {.cred:hover { border-color: var(--ink-3); transform: translateY(-3px); } }
+
+.cred:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.modal__bar .verify { color: var(--accent); }
+
+.modal figure { transform: translateY(10px) scale(.97); opacity: 0; transition: transform 260ms var(--ease-enter), opacity 200ms var(--ease); }
+
+.modal[data-open="true"] figure { transform: none; opacity: 1; }
+
+.cred, .modal figure img { border-radius: var(--r); }
+
+@supports (corner-shape: squircle) {.cred { corner-shape: squircle; border-radius: calc(var(--r) * 1.8); }
+}
+
+.creds { grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 16px; }
+
+.cred { grid-template-rows: auto auto 1fr; justify-items: center; text-align: center; gap: 10px; padding: 26px 20px 22px; min-height: 0; }
+
+.cred { padding: 20px 16px 18px; gap: 8px; }
+
+.creds { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 2.6vw, 36px) clamp(24px, 3.2vw, 44px); grid-template-columns: none; }
+
+.cred.cred--ico { --base: 84px; --s: 1; --h: calc(var(--base) * var(--s)); position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 6px; gap: 0; border: 0; background: transparent; box-shadow: none; text-align: center; transform: none; cursor: pointer; border-radius: var(--r-s); corner-shape: round; transition: transform 260ms var(--ease-enter), filter 200ms var(--ease); }
+
+.cred--ico .cred__img { display: block; height: var(--h); width: auto; max-width: calc(var(--h) * 1.6); object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .22)); transition: filter 200ms var(--ease); }
+
+:root[data-theme="paper"] .cred--ico .cred__img { filter: drop-shadow(0 0 .6px rgba(30, 39, 41, .45)) drop-shadow(0 6px 14px rgba(30, 39, 41, .10)); }
+
+@media (hover: hover) and (pointer: fine) {.cred.cred--ico:hover { transform: translateY(-3px); border-color: transparent; }.cred.cred--ico:hover .cred__img { filter: brightness(1.08) drop-shadow(0 12px 20px rgba(0, 0, 0, .26)); }:root[data-theme="paper"] .cred.cred--ico:hover .cred__img { filter: brightness(1.04) drop-shadow(0 0 .6px rgba(30, 39, 41, .45)) drop-shadow(0 10px 18px rgba(30, 39, 41, .14)); }
+}
+
+.cred.cred--ico:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.cred__tip { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; transform: translateY(-4px); padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+  font: 400 11px/1.4 var(--mono); letter-spacing: .01em; color: var(--ground); background: var(--ink); opacity: 0; transition: opacity 160ms var(--ease), transform 200ms var(--ease-enter); }
+
+@media (hover: hover) and (pointer: fine) {.cred--ico:hover .cred__tip { opacity: 1; transform: none; } }
+
+.cred--ico:focus-visible .cred__tip { opacity: 1; transform: none; }
+
+.cred.cred--isc2 { --s: .82; }
+
+.cred.cred--tesda { --s: .94; }
+
+@media (min-width: 900px) {#certifications .split2 { grid-template-columns: auto auto; justify-content: start; column-gap: clamp(56px, 7vw, 120px); } }
+
+@media (max-width: 640px) {.cred.cred--ico { --base: 68px; }.creds { gap: 18px 22px; }.cred__tip { white-space: normal; width: max-content; max-width: 160px; } }

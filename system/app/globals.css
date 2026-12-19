@@ -16,6 +16,8 @@
 @import "./styles/goo.css";
 @import "./styles/experience.css";
 @import "./styles/projects.css";
+@import "./styles/certs.css";
+@import "./styles/community.css";
 
 @custom-variant dark (&:is(.dark *));
 

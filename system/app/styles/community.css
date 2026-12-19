@@ -1,0 +1,112 @@
+/* Ported from template-b-v15.html: section sub-heads, the hackathon list, talks and the event carousel, in v15 rule order. */
+
+.acc { display: grid; border-top: 1px solid var(--line); }
+
+.acc__item { border-bottom: 1px solid var(--line); }
+
+.acc__btn { width: 100%; display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 16px; min-height: 60px; text-align: left; }
+
+.acc__when { font: 400 13px/1.43 var(--mono); color: var(--ink-2); }
+
+.acc__title { font: 500 17px/1.4 var(--sans); letter-spacing: -.01em; color: var(--ink-2); transition: color var(--t-out) var(--ease); }
+
+.acc__btn[aria-expanded="true"] .acc__title, .acc__btn:hover .acc__title { color: var(--ink); }
+
+.acc__sign { font: 400 14px/1 var(--mono); color: var(--ink-2); }
+
+.acc__btn[aria-expanded="true"] .acc__sign { color: var(--accent); }
+
+.acc__panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows 280ms var(--ease); }
+
+.acc__panel[data-open="true"] { grid-template-rows: 1fr; }
+
+.acc__inner { overflow: hidden; min-height: 0; min-width: 0; }
+
+.acc__panel[data-open="false"] .acc__inner { visibility: hidden; transition: visibility 0s linear 280ms; }
+
+.acc__content { padding: 0 0 28px 136px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; max-width: 640px; }
+
+.thumbs button { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); background: var(--raise); }
+
+.thumbs img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {.thumbs button:hover img { transform: scale(1.03); transition-duration: 600ms; } }
+
+@media (max-width: 640px) {.acc__btn { grid-template-columns: 1fr auto; row-gap: 2px; padding: 12px 0; }.acc__when { grid-column: 1; }.acc__title { grid-column: 1; }.acc__sign { grid-column: 2; grid-row: 1 / span 2; }.acc__content { padding-left: 0; }
+}
+
+.sub { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; font: 600 20px/1.3 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+
+.sub .n { font: 400 13px/1 var(--mono); color: var(--ink-2); }
+
+.sub-intro { font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 60ch; margin: -6px 0 20px; }
+
+.split2 { display: grid; gap: 64px; }
+
+.talks { border-top: 1px solid var(--line); }
+
+.talk { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+
+.talk__when { font: 400 13px/1.43 var(--mono); color: var(--ink-2); }
+
+.talk__title { font: 500 17px/1.4 var(--sans); }
+
+.talk__where { font: 400 13px/1.43 var(--mono); color: var(--ink-2); }
+
+@media (max-width: 640px) {.talk { grid-template-columns: 1fr; gap: 2px; } }
+
+.sub-intro { text-wrap: pretty; }
+
+.acc__row { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+
+.acc__row .acc__title { color: var(--ink); }
+
+.acc__btn { min-height: 52px; }
+
+.acc__item:has(.acc__btn) .acc__title { color: var(--ink); }
+
+.talks { border-top: 1px solid var(--line); }
+
+.talk { grid-template-columns: 120px 1fr auto; min-height: 52px; }
+
+.talk__where { color: var(--accent); }
+
+@media (max-width: 640px) {.acc__row { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }.talk { grid-template-columns: 1fr; } }
+
+.carousel { position: relative; margin-top: 40px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+
+.carousel__track { display: flex; gap: 12px; width: max-content; animation: marquee var(--dur, 60s) linear infinite; }
+
+.carousel:hover .carousel__track, .carousel:focus-within .carousel__track { animation-play-state: paused; }
+
+.carousel__col { display: grid; gap: 12px; width: clamp(180px, 20vw, 248px); }
+
+.carousel__col button { aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--line); background: var(--raise); }
+
+.carousel__col img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+
+.carousel__col button:hover img { transform: scale(1.04); }
+
+@keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+
+.carousel__note { margin-top: 12px; font: 400 12px/1.5 var(--mono); color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {.carousel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }.carousel__track { animation: none; }.carousel__track [aria-hidden="true"] { display: none; }
+}
+
+.split2 { grid-template-columns: minmax(0, 1fr); }
+
+.split2 > * { min-width: 0; }
+
+.carousel__col button { border-radius: var(--r); }
+
+@supports (corner-shape: squircle) {.carousel__col button { corner-shape: squircle; border-radius: calc(var(--r) * 1.8); }
+}
+
+/* next/image (fill) needs a positioned parent; v15 used plain img. */
+.thumbs button, .carousel__col button { position: relative; }
+
+/* off-screen: CarouselPause sets data-paused (an IntersectionObserver), so the loop is not running while unseen */
+.carousel[data-paused="true"] .carousel__track { animation-play-state: paused; }

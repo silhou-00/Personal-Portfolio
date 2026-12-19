@@ -8,7 +8,8 @@ import { stagger } from '../ui/swap';
    (--i, capped at 8). A section that scrolls out the bottom resets so it replays on the next visit;
    one that leaves above stays shown. GoLinks takes over a section during a [data-go] trip
    (data-travel). Sections other than #top are observed. Renders nothing. */
-const REVEAL = '#proj-filter, .tl__row, .pcard';
+const REVEAL =
+  '#proj-filter, .tl__row, .pcard, #certifications .sub, #community .sub, .sub-intro, .cred, .acc__item, .acc__row, .talk, .carousel';
 
 export default function Reveal() {
   useEffect(() => {

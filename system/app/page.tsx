@@ -5,6 +5,9 @@ import Hero from './components/hero/Hero';
 import Experience from './components/experience/Experience';
 import Projects from './components/projects/Projects';
 import ProjectModal from './components/projects/ProjectModal';
+import Certifications from './components/certifications/Certifications';
+import CertModal from './components/certifications/CertModal';
+import Community from './components/community/Community';
 import Reveal from './components/site/Reveal';
 
 /* Skeleton from template-b-v15.html: same ids, wrappers and hidden headings.
@@ -36,14 +39,14 @@ export default function Home() {
         <section className="section" id="certifications" aria-labelledby="h-cert">
           <div className="wrap">
             <h2 className="sr" id="h-cert">Certifications</h2>
-            {/* Phase 2: certifications */}
+            <Certifications />
           </div>
         </section>
 
         <section className="section" id="community" aria-labelledby="h-com">
           <div className="wrap">
             <h2 className="sr" id="h-com">Community</h2>
-            {/* Phase 2: community */}
+            <Community />
           </div>
         </section>
 
@@ -78,6 +81,7 @@ export default function Home() {
       </footer>
 
       <ProjectModal projects={projects} />
+      <CertModal />
     </>
   );
 }
