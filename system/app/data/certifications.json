@@ -1,48 +1,76 @@
 [
-    {
-        "id": "cert_01",
-        "category": "webdevelopment",
-        "title": "Oracle Cloud Infrastructure 2025 Certified Developer Professional",
-        "issuer": "Oracle",
-        "date": "2025",
-        "logo": "/logo/Logo-Oracle-1.webp",
-        "image": [
-            "/certs/ORACLE/OCI_Developer.jpg",
-            "/certs/ORACLE/OCID25CP.jpg"
-        ]
-    },
-    {
-        "id": "cert_02",
-        "category": "networking",
-        "title": "National Certificate II in COMPUTER SYSTEM SERVICING",
-        "issuer": "TESDA",
-        "date": "2025",
-        "logo": "/logo/TESDA-Logo.png",
-        "image": [
-            "/certs/TESDA/NCII.jpg"
-        ]
-    },
-    {
-        "id": "cert_05",
-        "category": "networking",
-        "title": "CC: Course Certificate of Completion",
-        "issuer": "ISC2",
-        "date": "2026",
-        "logo": "/logo/ISC2Logo.png",
-        "image": [
-            "/certs/ISC2/COMPLETION.jpg"
-        ]
-    },
-    {
-        "id": "cert_06",
-        "category": "networking",
-        "title": "Google Cybersecurity Professional Certificate",
-        "issuer": "Google",
-        "date": "2026",
-        "logo": "/certs/GOOGLE/google-logo.webp",
-        "image": [
-            "/certs/GOOGLE/google-cybersecurity-certificate.jpg",
-            "/certs/GOOGLE/badge-google-cybersec.png"
-        ]
-    }
+  {
+    "id": "cert_07",
+    "category": "webdevelopment",
+    "type": "certification",
+    "title": "Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)",
+    "short": "Azure AI Cloud Developer Associate",
+    "issuer": "Microsoft",
+    "date": "2026",
+    "expires": "October 2027",
+    "logo": "/certs/MICROSOFT/microsoft-certified-associate-badge.svg",
+    "badge": "/certs/MICROSOFT/microsoft-certified-associate-badge.svg",
+    "verify": "https://learn.microsoft.com/en-us/users/mathewangelobalanlay-8042/credentials/certification/azure-ai-cloud-developer-associate?tab=credentials-tab",
+    "image": [
+      "/certs/MICROSOFT/ai-200-certificate.jpg"
+    ]
+  },
+  {
+    "id": "cert_01",
+    "category": "webdevelopment",
+    "title": "Oracle Cloud Infrastructure 2025 Certified Developer Professional",
+    "issuer": "Oracle",
+    "date": "2025",
+    "logo": "/logo/Logo-Oracle-1.webp",
+    "image": [
+      "/certs/ORACLE/OCI_Developer.jpg",
+      "/certs/ORACLE/OCID25CP.jpg"
+    ],
+    "type": "certification",
+    "short": "OCI 2025 Certified Developer Professional",
+    "badge": "/certs/badges/oracle-oci-professional.png"
+  },
+  {
+    "id": "cert_02",
+    "category": "networking",
+    "title": "National Certificate II in COMPUTER SYSTEM SERVICING",
+    "issuer": "TESDA",
+    "date": "2025",
+    "logo": "/logo/TESDA-Logo.png",
+    "image": [
+      "/certs/TESDA/NCII.jpg"
+    ],
+    "type": "certification",
+    "short": "NC II Computer System Servicing",
+    "badge": "/certs/badges/tesda.png"
+  },
+  {
+    "id": "cert_05",
+    "category": "networking",
+    "title": "CC: Course Certificate of Completion",
+    "issuer": "ISC2",
+    "date": "2026",
+    "logo": "/logo/ISC2Logo.png",
+    "image": [
+      "/certs/ISC2/COMPLETION.jpg"
+    ],
+    "type": "micro",
+    "short": "CC Course Completion",
+    "badge": "/certs/badges/isc2.png"
+  },
+  {
+    "id": "cert_06",
+    "category": "networking",
+    "title": "Google Cybersecurity Professional Certificate",
+    "issuer": "Google",
+    "date": "2026",
+    "logo": "/certs/GOOGLE/google-logo.webp",
+    "image": [
+      "/certs/GOOGLE/google-cybersecurity-certificate.jpg",
+      "/certs/GOOGLE/badge-google-cybersec.png"
+    ],
+    "type": "micro",
+    "short": "Google Cybersecurity Certificate",
+    "badge": "/certs/badges/google-cybersecurity.png"
+  }
 ]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "talk_01",
+    "title": "Tutorials Dojo Webinar Episode #1: AI",
+    "host": "Tutorials Dojo",
+    "date": "2026",
+    "role": "Speaker"
+  },
+  {
+    "id": "talk_02",
+    "title": "Tutorials Dojo Episode #0: Certification",
+    "host": "Tutorials Dojo",
+    "date": "2026",
+    "role": "Speaker"
+  },
+  {
+    "id": "talk_03",
+    "title": "Haven Hackclub: Build your First Game with Godot",
+    "host": "Haven Hackclub",
+    "date": "2026",
+    "role": "Speaker"
+  }
+]

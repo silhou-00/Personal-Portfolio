@@ -1,54 +1,99 @@
 {
-    "webDevelopment": [
+  "groups": [
+    {
+      "name": "Platform & data",
+      "tools": [
         {
-            "name": "Java",
-            "icon": "/skills/web/java-original-wordmark.svg"
+          "name": "Docker",
+          "icon": "/stack/docker.svg",
+          "color": "#6172FF"
         },
         {
-            "name": "JavaScript",
-            "icon": "/skills/web/javascript-original.svg"
+          "name": "GitHub Actions",
+          "icon": "/stack/githubactions.svg",
+          "color": "#2088FF"
         },
         {
-            "name": "Typescript",
-            "icon": "/skills/web/typescript-original.svg"
+          "name": "Ansible",
+          "icon": "/stack/ansible.svg",
+          "color": "#EE0000"
         },
         {
-            "name": "PHP",
-            "icon": "/skills/web/php-original.svg"
+          "name": "Node.js",
+          "icon": "/stack/nodedotjs.svg",
+          "color": "#5FA04E"
         },
         {
-            "name": "Python",
-            "icon": "/skills/web/python-original.svg"
+          "name": "Python",
+          "icon": "/stack/python.svg",
+          "color": "#3776AB"
         },
         {
-            "name": "React",
-            "icon": "/skills/web/react-original-wordmark.svg"
+          "name": "PostgreSQL",
+          "icon": "/stack/postgresql.svg",
+          "color": "#4169E1"
         },
         {
-            "name": "Next.js",
-            "icon": "/skills/web/nextjs-original.svg"
+          "name": "Supabase",
+          "icon": "/stack/supabase.svg",
+          "color": "#3FCF8E"
         },
         {
-            "name": "Electron",
-            "icon": "/skills/web/electron-original-wordmark.svg"
-        },
-        {
-            "name": "Tailwind CSS",
-            "icon": "/skills/web/tailwindcss-original.svg"
-        },
-        {
-            "name": "MySQL",
-            "icon": "/skills/web/mysql-original-wordmark.svg"
-        },
-        {
-            "name": "Supabase",
-            "icon": "/skills/web/supabase-original.svg"
+          "name": "SQLite",
+          "icon": "/stack/sqlite.svg",
+          "color": "#003B57"
         }
-    ],
-    "networking": [
+      ]
+    },
+    {
+      "name": "Product",
+      "tools": [
         {
-            "name": "",
-            "icon": ""
+          "name": "TypeScript",
+          "icon": "/stack/typescript.svg",
+          "color": "#3178C6"
+        },
+        {
+          "name": "React",
+          "icon": "/stack/react.svg",
+          "color": "#61DAFB"
+        },
+        {
+          "name": "Next.js",
+          "icon": "/stack/nextdotjs.svg",
+          "color": "#000000"
+        },
+        {
+          "name": "TanStack",
+          "icon": "/stack/tanstack.svg",
+          "color": "#ECE8D1"
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "/stack/tailwindcss.svg",
+          "color": "#06B6D4"
+        },
+        {
+          "name": "Vite",
+          "icon": "/stack/vite.svg",
+          "color": "#9135FF"
+        },
+        {
+          "name": "React Native · Expo",
+          "icon": "/stack/expo.svg",
+          "color": "#1C2024"
+        },
+        {
+          "name": "Electron",
+          "icon": "/stack/electron.svg",
+          "color": "#47848F"
+        },
+        {
+          "name": "Flutter",
+          "icon": "/stack/flutter.svg",
+          "color": "#02569B"
         }
-    ]
+      ]
+    }
+  ]
 }
