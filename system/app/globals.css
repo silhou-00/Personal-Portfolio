@@ -19,6 +19,8 @@
 @import "./styles/certs.css";
 @import "./styles/community.css";
 @import "./styles/activity.css";
+@import "./styles/contact.css";
+@import "./styles/footer.css";
 
 @custom-variant dark (&:is(.dark *));
 

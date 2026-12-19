@@ -9,7 +9,7 @@ import { stagger } from '../ui/swap';
    one that leaves above stays shown. GoLinks takes over a section during a [data-go] trip
    (data-travel). Sections other than #top are observed. Renders nothing. */
 const REVEAL =
-  '#proj-filter, .tl__row, .pcard, #certifications .sub, #community .sub, .sub-intro, .cred, .acc__item, .acc__row, .talk, .carousel, .tool, .stack-groups .sub, .heat__foot';
+  '#proj-filter, .tl__row, .pcard, #certifications .sub, #community .sub, .sub-intro, .cred, .acc__item, .acc__row, .talk, .carousel, .tool, .stack-groups .sub, .heat__foot, .contact4__top > *, .contact4 .request';
 
 export default function Reveal() {
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { type CSSProperties, useEffect, useRef } from 'react';
 import { type AsciiData, currentTheme, drawGrid, drawText, gridFor, loadMono } from '../../lib/ascii';
 
 /* Draws one precomputed ASCII grid on a canvas that fills its parent box (CSS decides the size).
@@ -10,9 +10,11 @@ import { type AsciiData, currentTheme, drawGrid, drawText, gridFor, loadMono } f
 export default function AsciiCanvas({
   data,
   className = '',
+  style,
 }: {
   data: AsciiData;
   className?: string;
+  style?: CSSProperties;
 }) {
   const cvRef = useRef<HTMLCanvasElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
@@ -59,7 +61,7 @@ export default function AsciiCanvas({
 
   return (
     <>
-      <canvas ref={cvRef} className={`ascii ${className}`.trim()} aria-hidden="true" />
+      <canvas ref={cvRef} className={`ascii ${className}`.trim()} style={style} aria-hidden="true" />
       <pre ref={preRef} className="ascii-pre" aria-hidden="true" hidden />
     </>
   );

@@ -1,4 +1,3 @@
-import site from './data/site.json';
 import projects from './data/projects.json';
 import Rail from './components/site/Rail';
 import Hero from './components/hero/Hero';
@@ -10,6 +9,8 @@ import CertModal from './components/certifications/CertModal';
 import Community from './components/community/Community';
 import Activity from './components/activity/Activity';
 import Stack from './components/stack/Stack';
+import Contact from './components/contact/Contact';
+import Footer from './components/footer/Footer';
 import Reveal from './components/site/Reveal';
 
 /* Skeleton from template-b-v15.html: same ids, wrappers and hidden headings.
@@ -66,21 +67,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* v15 shows this heading ("Let's talk.", classes "big rv"); it turns visible with the contact styles */}
-        <section className="contact4" id="contact" aria-labelledby="h-con">
-          <div className="wrap">
-            <h2 className="sr" id="h-con">Let&apos;s talk.</h2>
-            {/* Phase 2: contact */}
-          </div>
-        </section>
+        <Contact />
       </main>
 
-      <footer className="main foot2" aria-labelledby="f-h">
-        <div className="wrap">
-          <p className="sr" id="f-h">{site.name}</p>
-          {/* Phase 2: footer */}
-        </div>
-      </footer>
+      <Footer />
 
       <ProjectModal projects={projects} />
       <CertModal />

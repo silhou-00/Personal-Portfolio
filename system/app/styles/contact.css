@@ -1,0 +1,289 @@
+/* Contact. Ported from template-b-v15.html (final cascade of the .contact4 rules, the request form and
+   the email preview). The block-field canvas sits behind the content. The request form is switched off
+   in the app (components/contact/config.ts); its rules stay so it can come back. */
+
+.contact__mail { display: inline-block; min-height: 44px; margin-top: 20px; padding-top: 8px; padding-bottom: 4px; font: 500 clamp(22px, 3vw, 36px)/1.15 var(--sans); letter-spacing: -.03em; color: var(--ink); overflow-wrap: anywhere; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; transition: background-size 240ms var(--ease); }
+
+@media (hover: hover) and (pointer: fine) { .contact__mail:hover { background-size: 100% 2px; } }
+
+.contact__row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.contact4 { min-height: 100svh; display: grid; align-content: center; padding: clamp(48px, 7vh, 80px) 0; margin-top: clamp(96px, 11vw, 160px); background: var(--raise); border-block: 1px solid var(--line); position: relative; isolation: isolate; overflow: hidden; }
+
+.contact4 .kicker { font: 400 14px/1.43 var(--mono); color: var(--accent); }
+
+.contact4 .big { margin-top: 10px; font: 500 clamp(52px, min(7.4vw, 11vh), 112px)/.95 var(--sans); letter-spacing: -.055em; color: var(--ink); }
+
+.contact4 .contact__mail { margin-top: clamp(14px, 2.2vh, 24px); font: 500 clamp(18px, min(2.4vw, 3.6vh), 32px)/1.2 var(--sans); letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+
+.contact4 .contact__mail .arr { color: var(--accent); transition: transform var(--t-out) var(--ease); }
+
+.contact4 .contact__mail:hover .arr { transform: translate(3px, -3px); }
+
+.contact4 .contact__row { margin-top: clamp(16px, 2.6vh, 28px); display: flex; flex-wrap: wrap; gap: 12px; }
+
+.contact4 > .blocks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(130% 95% at 72% 28%, #000 18%, transparent 78%); mask-image: radial-gradient(130% 95% at 72% 28%, #000 18%, transparent 78%); }
+
+@media (max-width: 1023px) { .contact4 { min-height: 0; } }
+
+@media (max-width: 640px) { .contact4 .contact__mail { font-size: clamp(16px, 4.6vw, 22px); } }
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .contact4 { padding-top: 40px; padding-bottom: 40px; }
+}
+
+/* while the request form is off (the app default): ContactArt fills the same .request block with a
+   "Careful, Construction Ongoing" note and a copy of the footer sketch. The sketch height is capped so
+   the section stays one screen tall. */
+.request--wip { align-items: center; }
+.contact4__art { margin-top: 0; min-height: 0; display: flex; justify-content: flex-end; align-items: flex-end; min-width: 0; container-type: normal; }
+.contact4__art .fig--sketch { height: clamp(140px, min(22vw, 30vh), 280px); width: auto; aspect-ratio: 847 / 487; max-width: 100%; }
+@media (max-width: 1023px) { .contact4__art { justify-content: flex-start; } }
+@media (max-width: 640px) { .contact4__art .fig--sketch { width: 100%; height: auto; } }
+
+/* request form + email preview (off by default) */
+
+.request { margin-top: clamp(72px, 9vw, 120px); padding-top: 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); }
+
+.request__h { font: 600 clamp(26px, 2.8vw, 36px)/1.15 var(--sans); letter-spacing: -.03em; }
+
+.request__p { margin-top: 14px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+
+.form { display: grid; gap: 18px; }
+
+.field { display: grid; gap: 8px; }
+
+.field label { font: 400 12px/1.4 var(--mono); letter-spacing: .025em; text-transform: uppercase; color: var(--ink-2); }
+
+.field__l { font: 400 12px/1.4 var(--mono); letter-spacing: .025em; text-transform: uppercase; color: var(--ink-2); }
+
+.choice { display: inline-grid; grid-auto-flow: column; width: max-content; padding: 3px; background: var(--ground); border: 1px solid var(--line); }
+
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+.choice label { display: inline-flex; align-items: center; min-height: 42px; padding: 0 20px; font: 500 15px/1 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink-2); cursor: pointer; transition: background-color var(--t-out) var(--ease), color var(--t-out) var(--ease); }
+
+.choice input:checked + label { background: var(--btn); color: var(--btn-ink); }
+
+.choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.input, .textarea { width: 100%; min-height: 48px; padding: 12px 14px; font: 400 16px/1.5 var(--sans); color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 0; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); }
+
+.textarea { min-height: 132px; resize: vertical; }
+
+.input:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: #E5484D; }
+
+.err { font: 400 13px/1.4 var(--sans); color: var(--err); min-height: 0; }
+
+.form__foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+
+.form__note { font: 400 12px/1.5 var(--mono); color: var(--ink-2); }
+
+.form__done { display: grid; gap: 10px; align-content: start; padding: 28px; border: 1px solid var(--line); background: var(--ground); animation: swap 240ms var(--ease) both; }
+
+.form__done .ok { font: 400 13px/1 var(--mono); color: var(--accent); }
+
+@media (max-width: 768px) { .request { grid-template-columns: 1fr; } }
+
+.choice, .request { border-radius: var(--r); }
+
+.input, .textarea, .choice label { border-radius: var(--r-s); }
+
+.choice label { border-radius: calc(var(--r) - 3px); }
+
+@supports (corner-shape: squircle) {
+  .request { corner-shape: squircle; border-radius: calc(var(--r) * 1.8); }
+}
+
+.contact4 .request { margin-top: clamp(28px, 5vh, 56px); padding: clamp(20px, 3vh, 28px) clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); background: var(--ground); display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 64px); position: relative; overflow: hidden; align-items: start; box-shadow: 0 24px 60px -40px rgba(0, 0, 0, .45); }
+
+.contact4 .request__h { margin-top: 0; font: 600 clamp(26px, min(2.5vw, 4vh), 36px)/1.06 var(--sans); letter-spacing: -.035em; }
+
+.contact4 .request__p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 32ch; }
+
+.contact4 .form { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 20px; align-items: start; }
+
+.contact4 .form .field--idea, .contact4 .form .form__foot { grid-column: 1 / -1; }
+
+.contact4 .form .field--idea { order: 3; }
+
+.contact4 .form .form__foot { order: 4; }
+
+.contact4 .textarea { min-height: 76px; height: clamp(76px, 10vh, 104px); resize: vertical; }
+
+.contact4 .form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+.contact4 .field { gap: 6px; }
+
+.contact4 .form__done { gap: 12px; padding: clamp(20px, 3vh, 28px); border-radius: var(--r); background: var(--raise); border-color: var(--line); }
+
+@media (max-width: 1023px) { .contact4 .request { grid-template-columns: 1fr; } }
+
+@media (max-width: 640px) { .contact4 .form { grid-template-columns: 1fr; } .contact4 .textarea { height: auto; min-height: 112px; } }
+
+.choice--v6 { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--raise); }
+
+.choice--v6 label { position: relative; z-index: 1; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; background: transparent !important; transition: color 260ms var(--ease); }
+
+.choice--v6 label svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 380ms cubic-bezier(.34, 1.45, .5, 1); }
+
+.choice--v6 input:checked + label { color: var(--btn-ink); }
+
+.choice--v6 input:checked + label svg { transform: scale(1.12) rotate(-6deg); }
+
+.choice__ind { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: calc(var(--r) - 3px); background: var(--btn); transition: transform 420ms cubic-bezier(.34, 1.3, .5, 1); }
+
+.choice--v6:has(#k-app:checked) .choice__ind { transform: translateX(100%); }
+
+.field__help { font: 400 13px/1.4 var(--sans); color: var(--ink-2); transition: opacity 160ms var(--ease), transform 160ms var(--ease); min-height: 18px; }
+
+.field__help.is-out { opacity: 0; transform: translateY(-4px); }
+
+.field__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+.count { font: 400 12px/1 var(--mono); color: var(--ink-3); transition: color 200ms var(--ease); font-variant-numeric: tabular-nums; }
+
+.count[data-state="ok"] { color: var(--live); }
+
+.count[data-state="near"] { color: var(--ink); }
+
+.count[data-state="full"] { color: var(--err); }
+
+.form--v6 .field > label, .form--v6 .field__row label, .form--v6 .field__l { transition: color 200ms var(--ease), transform 260ms var(--ease); display: inline-block; }
+
+.form--v6 .field:focus-within > label, .form--v6 .field:focus-within .field__row label { color: var(--live); transform: translateX(3px); }
+
+.form--v6 .input, .form--v6 .textarea { border-radius: var(--r-s); background: var(--raise); transition: border-color 200ms var(--ease), box-shadow 260ms var(--ease), background 200ms var(--ease); }
+
+.form--v6 .input:hover, .form--v6 .textarea:hover { border-color: var(--ink-3); }
+
+.form--v6 .input:focus, .form--v6 .textarea:focus { border-color: var(--live); background: var(--ground); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 18%, transparent); }
+
+.form--v6 .field.is-bad > label, .form--v6 .field.is-bad .field__row label, .form--v6 .field.is-bad .field__l { color: var(--err); }
+
+.form--v6 .field.is-bad .input, .form--v6 .field.is-bad .textarea { border-color: var(--err); }
+
+.form--v6 .field.is-bad .input:focus, .form--v6 .field.is-bad .textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--err) 18%, transparent); }
+
+.form--v6 .err:empty { display: none; }
+
+.form.is-shake { animation: shake 360ms var(--ease); }
+
+@keyframes shake { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 90% { transform: translateX(1px); } }
+
+.send { display: inline-flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 9px 0 22px; border-radius: var(--r-s); background: var(--btn); color: var(--btn-ink); font: 600 16px/1 var(--sans); letter-spacing: -.01em; cursor: pointer;
+  transition: transform 180ms var(--ease), box-shadow 240ms var(--ease), background 260ms var(--ease), color 260ms var(--ease); }
+
+.send__i { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border-radius: calc(var(--r-s) - 2px); background: color-mix(in srgb, var(--btn-ink) 9%, transparent); }
+
+.send__i svg { position: absolute; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 200ms var(--ease), transform 300ms var(--ease); }
+
+.send .i-spin, .send .i-ok { opacity: 0; }
+
+.send .i-spin circle { stroke-dasharray: 34 60; }
+
+.send .i-ok path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 420ms var(--ease) 60ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  .send:not([data-state]):hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--live) 70%, transparent); }
+  .send:not([data-state]):hover .i-arr { transform: translateX(3px); }
+}
+
+.send:not([data-state]):active { transform: translateY(0) scale(.97); }
+
+.send:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
+
+.send[data-state="loading"] { cursor: progress; }
+
+.send[data-state="loading"] .i-arr { opacity: 0; transform: translateX(10px); }
+
+.send[data-state="loading"] .i-spin { opacity: 1; animation: spin 800ms linear infinite; }
+
+.send[data-state="done"] { background: var(--live); color: var(--ground); }
+
+.send[data-state="done"] .i-arr { opacity: 0; }
+
+.send[data-state="done"] .i-ok { opacity: 1; }
+
+.send[data-state="done"] .i-ok path { stroke-dashoffset: 0; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.send:disabled { opacity: 1; }
+
+.done__mark { width: 52px; height: 52px; fill: none; stroke: var(--live); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.done__mark circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw 620ms var(--ease) 80ms forwards; }
+
+.done__mark path { stroke-dasharray: 36; stroke-dashoffset: 36; animation: draw 380ms var(--ease) 560ms forwards; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.done__h { font: 600 clamp(24px, 2.2vw, 30px)/1.1 var(--sans); letter-spacing: -.03em; }
+
+.done__quote { margin: 0; padding: 10px 14px; border-left: 2px solid var(--live); font: 400 15px/1.5 var(--sans); color: var(--ink-2); background: var(--ground); border-radius: 0 var(--r-s) var(--r-s) 0; }
+
+.form__done .btn { justify-self: start; }
+
+.mail { margin: clamp(12px, 2vh, 18px) 0 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--raise); overflow: hidden; transition: transform 520ms var(--ease-enter), box-shadow 520ms var(--ease), border-color 300ms var(--ease); }
+
+.mail__top { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+
+.mail__dots { display: inline-flex; gap: 5px; }
+
+.mail__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+
+.mail__state { display: inline-flex; align-items: center; gap: 6px; font: 400 12px/1 var(--mono); color: var(--ink-3); transition: color 260ms var(--ease); }
+
+.mail__head { margin: 0; display: grid; gap: 3px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+
+.mail__head div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+
+.mail__head dt { font: 400 12px/1.5 var(--mono); color: var(--ink-3); }
+
+.mail__head dd { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mail__head dd.is-empty { color: var(--ink-3); }
+
+#mp-subj { font-weight: 600; }
+
+#mp-subj.is-swap { animation: subj-in 360ms var(--ease-enter); }
+
+@keyframes subj-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.mail__body { margin: 0; padding: 12px 14px 14px; min-height: calc(1.55em * 3 + 26px); font: 400 14px/1.55 var(--sans); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.mail__body.is-empty { color: var(--ink-3); }
+
+.mail.is-typing { border-color: var(--ink-3); }
+
+.mail.is-typing .mail__body:not(.is-empty)::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -.15em; background: var(--ink); animation: caret 1s steps(1) infinite; }
+
+@keyframes caret { 50% { opacity: 0; } }
+
+.mail.is-sending .mail__state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); animation: caret 600ms steps(1) infinite; }
+
+.mail.is-sent { transform: translateY(-4px); box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .55); }
+
+.mail.is-sent .mail__state { color: var(--live); }
+
+.mail.is-sent .mail__state::before { content: ''; width: 10px; height: 6px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+
+@media (max-width: 1400px) { .mail__head div { grid-template-columns: 54px minmax(0, 1fr); } .mail__head dd { font-size: 13px; } }
+
+@media (min-width: 1024px) and (max-height: 860px) {
+  .contact4 .request { margin-top: 28px; }
+  .mail__body { min-height: calc(1.55em * 2 + 26px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .send[data-state="loading"] .i-spin { animation: none; }
+  .done__mark circle, .done__mark path { animation: none; stroke-dashoffset: 0; }
+  .choice__ind, .field__help { transition: none; }
+  .mail, #mp-subj.is-swap { transition: none; animation: none; }
+  .mail.is-typing .mail__body::after { animation: none; }
+}

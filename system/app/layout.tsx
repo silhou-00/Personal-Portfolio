@@ -80,7 +80,9 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       </head>
-      <body>
+      {/* Browser extensions (ColorZilla's cz-shortcut-listen, Grammarly, etc.) add attributes to <body>
+          before React loads. This only ignores attribute differences on <body> itself, not its children. */}
+      <body suppressHydrationWarning>
         {children}
         <ResumeModal />
         <GoLinks />
