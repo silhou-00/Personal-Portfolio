@@ -39,12 +39,15 @@
 
 .rmodal__fallback a { color: #fff; }
 
-/* Below 768px phone browsers do not render PDFs inline: the iframe gives way to one link.
-   (v15 showed a small "open it in a new tab" bar over the iframe; this is the stronger version.) */
-.rmodal__fallback { display: none; }
+/* Below 768px phone browsers do not render PDFs inline: the iframe gives way to an image of the page
+   in a scrolling pane (no touch-action set, so pinch-zoom works) and a slim "Open the PDF" bar. */
+.rmodal__scroll { display: none; }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
+  .rmodal__body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   .rmodal__body iframe, .rmodal__actions .rmodal__print { display: none; }
-  .rmodal__fallback { position: static; display: grid; place-items: center; height: 100%; padding: 24px; background: none; font-size: 15px; }
-  .rmodal__fallback .tlink { min-height: 44px; color: #fff; }
+  .rmodal__scroll { display: block; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 8px; }
+  .rmodal__scroll img { display: block; width: 100%; height: auto; background: #fff; }
+  .rmodal__fallback { position: static; display: flex; justify-content: center; padding: 0 16px; background: rgba(0, 0, 0, .35); font-size: 14px; }
+  .rmodal__fallback .tlink { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 }

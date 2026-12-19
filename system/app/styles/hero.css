@@ -151,3 +151,15 @@ canvas.ascii { -webkit-mask-size: 100% 300%; mask-size: 100% 300%; }
 .proof__nums dd { font-size: clamp(34px, 3.8vw, 56px); }
 
 .proof__nums dt { font-size: clamp(12px, 1vw, 15px); }
+
+/* Below 1024px the portrait sits above the copy (grid areas only: the DOM keeps the copy first, so
+   screen readers and tab order still start with the text). 340px on tablets, 280px on phones,
+   centred, aspect ratio kept at 4 / 5. */
+@media (max-width: 1023px) {
+  .hero--v2 .wrap { grid-template-areas: "figure" "copy"; row-gap: 32px; }
+  .hero--v2 .portrait { width: min(100%, 340px); justify-self: center; margin-top: 0; }
+}
+
+@media (max-width: 639px) {
+  .hero--v2 .portrait { width: min(100%, 280px); }
+}

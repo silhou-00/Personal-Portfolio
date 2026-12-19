@@ -6,7 +6,8 @@
     "dev": "next dev -p 3051",
     "build": "next build",
     "start": "next start -p 3051",
-    "lint": "eslint"
+    "lint": "eslint",
+    "resume:preview": "python scripts/resume-preview.py"
   },
   "dependencies": {
     "next": "16.0.10",

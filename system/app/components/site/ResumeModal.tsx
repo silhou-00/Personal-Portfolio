@@ -7,13 +7,16 @@ const FOCUSABLE = 'a[href], button:not([disabled])'; // the PDF iframe is left o
 
 /* One shared résumé viewer (template-b-v15.html). Any element with a data-resume attribute opens it:
    hero button, rail and menu links, contact. The click is caught by one document listener, so the
-   openers can stay server-rendered. The PDF loads on first open. Below 768px the iframe is not used;
-   the viewer shows an "Open the PDF" link instead (phone browsers do not render PDFs inline).
+   openers can stay server-rendered. The PDF loads on first open. Below 768px the iframe is not used
+   (phone browsers do not render PDFs inline): the viewer shows a high-resolution image of the page
+   (public/portfolio/resume-preview.webp, made by `npm run resume:preview`) in a scrolling pane, plus
+   an "Open the PDF" link. The image is only requested when the viewer opens on a narrow screen.
    Focus is trapped while open, Escape and a click on the backdrop close it, and focus returns to
    the opener. Scroll is locked with html.is-locked. */
 export default function ResumeModal() {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [preview, setPreview] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -32,6 +35,7 @@ export default function ResumeModal() {
       e.preventDefault();
       opener.current = el;
       if (matchMedia('(min-width: 768px)').matches) setLoaded(true);
+      else setPreview(true);
       setOpen(true);
     };
     document.addEventListener('click', onClick);
@@ -113,6 +117,12 @@ export default function ResumeModal() {
         </div>
         <div className="rmodal__body">
           <iframe ref={frame} tabIndex={-1} title="Résumé PDF" src={loaded ? `${site.resume}#view=FitH` : undefined} />
+          {preview && (
+            <div className="rmodal__scroll">
+              {/* eslint-disable-next-line @next/next/no-img-element -- one full-size page image, mounted on open on phones only; next/image would resize it below the zoom the reader needs */}
+              <img src={site.resumePreview} alt={`Résumé of ${site.name}`} width={1800} height={2543} decoding="async" />
+            </div>
+          )}
           <p className="rmodal__fallback">
             <a className="tlink" href={site.resume} target="_blank" rel="noopener">
               Open the PDF <span aria-hidden="true">↗</span>

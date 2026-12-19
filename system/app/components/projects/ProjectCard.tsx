@@ -17,6 +17,7 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
       className="pcard"
       data-project={index}
       data-cat={p.category}
+      data-extra={index >= 3 ? '' : undefined}
       aria-haspopup="dialog"
       aria-labelledby={tid}
       aria-describedby={did}

@@ -159,3 +159,12 @@
 
 /* The strip is a scroll container, so its min-content height is 0 and a short viewport squeezed it flat. Rows keep their content height; the body scrolls. */
 .ppanel__body { grid-auto-rows: max-content; }
+
+/* Phones: first 3 cards of the active filter, then a "See all N" button. ProjectFilter flags the
+   cards past the third (data-extra) and sets data-collapsed on the grid. From 768px everything shows. */
+.pgrid__more { display: none; }
+
+@media (max-width: 767px) {
+  .pgrid[data-collapsed="true"] .pcard[data-extra] { display: none; }
+  .pgrid__more { display: flex; justify-content: center; width: 100%; min-height: 48px; margin-top: 24px; }
+}
